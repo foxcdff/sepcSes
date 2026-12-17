@@ -1,0 +1,122 @@
+[
+  {
+    "id": "scooter-01",
+    "number": "S-01",
+    "battery": 96,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-02",
+    "number": "S-02",
+    "battery": 88,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-03",
+    "number": "S-03",
+    "battery": 82,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-04",
+    "number": "S-04",
+    "battery": 75,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-05",
+    "number": "S-05",
+    "battery": 71,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-06",
+    "number": "S-06",
+    "battery": 64,
+    "status": "забронирован"
+  },
+  {
+    "id": "scooter-07",
+    "number": "S-07",
+    "battery": 59,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-08",
+    "number": "S-08",
+    "battery": 53,
+    "status": "в поездке"
+  },
+  {
+    "id": "scooter-09",
+    "number": "S-09",
+    "battery": 47,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-10",
+    "number": "S-10",
+    "battery": 40,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-11",
+    "number": "S-11",
+    "battery": 33,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-12",
+    "number": "S-12",
+    "battery": 25,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-13",
+    "number": "S-13",
+    "battery": 20,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-14",
+    "number": "S-14",
+    "battery": 19,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-15",
+    "number": "S-15",
+    "battery": 14,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-16",
+    "number": "S-16",
+    "battery": 8,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-17",
+    "number": "S-17",
+    "battery": 84,
+    "status": "на обслуживании"
+  },
+  {
+    "id": "scooter-18",
+    "number": "S-18",
+    "battery": 12,
+    "status": "на обслуживании"
+  },
+  {
+    "id": "scooter-19",
+    "number": "S-19",
+    "battery": 91,
+    "status": "свободен"
+  },
+  {
+    "id": "scooter-20",
+    "number": "S-20",
+    "battery": 67,
+    "status": "свободен"
+  }
+]
