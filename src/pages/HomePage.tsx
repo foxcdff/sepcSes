@@ -1,25 +1,38 @@
-import { useState } from 'react';
-import scootersData from '../data/scooters.json';
+import { Link, useNavigate } from 'react-router-dom';
 import { ClientProfileCard } from '../components/ClientProfileCard';
 import { ScooterCard } from '../components/ScooterCard';
-import type { ClientProfile, Scooter } from '../types';
+import type { Booking, ClientProfile, Ride, Scooter } from '../types';
 import { isScooterAvailable } from '../utils/scooter';
 
 interface HomePageProps {
   profile: ClientProfile | null;
+  scooters: Scooter[];
+  booking: Booking | null;
+  ride: Ride | null;
+  errorMessage: string;
+  noticeMessage: string;
   onSaveProfile: (profile: ClientProfile) => void;
+  onBookScooter: (scooterId: string) => boolean;
 }
 
-const initialScooters = scootersData as Scooter[];
+export function HomePage({
+  profile,
+  scooters,
+  booking,
+  ride,
+  errorMessage,
+  noticeMessage,
+  onSaveProfile,
+  onBookScooter,
+}: HomePageProps) {
+  const navigate = useNavigate();
+  const availableCount = scooters.filter(isScooterAvailable).length;
 
-export function HomePage({ profile, onSaveProfile }: HomePageProps) {
-  const [notice, setNotice] = useState('');
-  const availableCount = initialScooters.filter(isScooterAvailable).length;
-
-  const handleSelectScooter = (scooter: Scooter) => {
-    setNotice(
-      `Самокат ${scooter.number} доступен. Функция бронирования будет добавлена на следующем этапе.`
-    );
+  const handleBook = (scooter: Scooter) => {
+    const ok = onBookScooter(scooter.id);
+    if (ok) {
+      navigate('/ride');
+    }
   };
 
   return (
@@ -31,24 +44,51 @@ export function HomePage({ profile, onSaveProfile }: HomePageProps) {
           <div>
             <h1 className="page-title">Самокаты</h1>
             <p className="page-description">
-              Всего: {initialScooters.length} · Доступно для аренды:{' '}
-              {availableCount}
+              Всего: {scooters.length} · Доступно для аренды: {availableCount}
+            </p>
+            <p className="demo-note">
+              Время поездки и бронирования отображается в реальном времени.
             </p>
           </div>
         </div>
 
-        {notice && (
+        {(booking || ride) && (
+          <div className="info-banner" role="status">
+            {ride ? (
+              <span>
+                У вас идёт поездка на самокате{' '}
+                <strong>{ride.scooterNumber}</strong>.{' '}
+              </span>
+            ) : (
+              <span>
+                У вас активна бронь на самокат{' '}
+                <strong>{booking?.scooterNumber}</strong>.{' '}
+              </span>
+            )}
+            <Link to="/ride" className="inline-link">
+              Перейти к поездке
+            </Link>
+          </div>
+        )}
+
+        {noticeMessage && (
           <p className="info-banner" role="status">
-            {notice}
+            {noticeMessage}
+          </p>
+        )}
+
+        {errorMessage && (
+          <p className="error-banner" role="alert">
+            {errorMessage}
           </p>
         )}
 
         <div className="scooter-grid">
-          {initialScooters.map((scooter) => (
+          {scooters.map((scooter) => (
             <ScooterCard
               key={scooter.id}
               scooter={scooter}
-              onSelectUnavailableNotice={handleSelectScooter}
+              onBook={handleBook}
             />
           ))}
         </div>

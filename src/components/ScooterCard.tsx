@@ -7,7 +7,7 @@ import {
 
 interface ScooterCardProps {
   scooter: Scooter;
-  onSelectUnavailableNotice?: (scooter: Scooter) => void;
+  onBook: (scooter: Scooter) => void;
 }
 
 function getStatusClassName(status: ScooterStatus): string {
@@ -23,10 +23,7 @@ function getStatusClassName(status: ScooterStatus): string {
   }
 }
 
-export function ScooterCard({
-  scooter,
-  onSelectUnavailableNotice,
-}: ScooterCardProps) {
+export function ScooterCard({ scooter, onBook }: ScooterCardProps) {
   const available = isScooterAvailable(scooter);
   const blockReason = getScooterBlockReason(scooter);
   const batteryLevel = getBatteryLevel(scooter.battery);
@@ -74,11 +71,7 @@ export function ScooterCard({
         type="button"
         className={`btn ${available ? 'btn-primary' : 'btn-disabled'} scooter-btn`}
         disabled={!available}
-        onClick={() => {
-          if (available && onSelectUnavailableNotice) {
-            onSelectUnavailableNotice(scooter);
-          }
-        }}
+        onClick={() => onBook(scooter)}
       >
         {available ? 'Забронировать' : 'Недоступен'}
       </button>

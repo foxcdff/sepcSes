@@ -1,6 +1,18 @@
 import { NavLink, Link } from 'react-router-dom';
 
-export function Header() {
+interface HeaderProps {
+  hasActiveBooking: boolean;
+  hasActiveRide: boolean;
+}
+
+export function Header({ hasActiveBooking, hasActiveRide }: HeaderProps) {
+  let rideLabel = 'Поездка';
+  if (hasActiveRide) {
+    rideLabel = 'Поездка (в пути)';
+  } else if (hasActiveBooking) {
+    rideLabel = 'Поездка (бронь)';
+  }
+
   return (
     <header className="header">
       <div className="header-inner">
@@ -24,7 +36,7 @@ export function Header() {
               isActive ? 'nav-link active' : 'nav-link'
             }
           >
-            Поездка
+            {rideLabel}
           </NavLink>
           <NavLink
             to="/history"

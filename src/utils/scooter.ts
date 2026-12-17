@@ -1,4 +1,5 @@
 import type { Scooter } from '../types';
+import { LONG_RIDE_WARNING_MINUTES } from './time';
 
 export const MIN_BATTERY_FOR_RENTAL = 20;
 
@@ -32,4 +33,16 @@ export function getBatteryLevel(battery: number): 'high' | 'medium' | 'low' {
     return 'medium';
   }
   return 'low';
+}
+
+export function calculateRemainingBattery(
+  initialBattery: number,
+  elapsedModelSeconds: number
+): number {
+  const fullMinutes = Math.floor(Math.max(0, elapsedModelSeconds) / 60);
+  return Math.max(0, initialBattery - fullMinutes);
+}
+
+export function isLongRideWarning(elapsedModelSeconds: number): boolean {
+  return elapsedModelSeconds >= LONG_RIDE_WARNING_MINUTES * 60;
 }

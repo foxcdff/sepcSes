@@ -35,6 +35,7 @@ export interface Ride {
   id: string;
   scooterId: string;
   scooterNumber: string;
+  initialBattery: number;
   startedAt: number;
   endedAt?: number;
   status: RideStatus;
@@ -47,5 +48,6 @@ export interface HistoryItem {
   startedAt: number;
   endedAt: number;
   durationMinutes: number;
+  durationSeconds?: number;
   totalCost: number;
 }
